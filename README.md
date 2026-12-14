@@ -1,4 +1,4 @@
-# মাষ্টার ফটোস্ট্যাট এন্ড কম্পিউটার (Master Photostat & Telecom)
+# মাষ্টার ফটোস্ট্যাট এন্ড কম্পিউটার (Master Photostate & Telecom)
 
 **Live site:** https://info-master-beta.vercel.app/
 
