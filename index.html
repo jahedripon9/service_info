@@ -90,12 +90,19 @@
       --mk-sheet: clamp(2.5rem, 5.5vw, 4.5rem);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      overflow-x: hidden;
+    }
 
     body {
       margin: 0;
+      width: 100%;
       background:
         radial-gradient(120% 60% at 100% 0%, rgba(53, 87, 255, .06), transparent 60%),
         var(--mk-bg);
@@ -105,10 +112,13 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      overflow-x: clip;
+      overflow-x: hidden;
     }
 
-    img { max-width: 100%; }
+    img, svg {
+      max-width: 100%;
+      height: auto;
+    }
 
     a { color: var(--mk-blue-700); }
 
@@ -117,7 +127,7 @@
       font-weight: 700;
       letter-spacing: -.01em;
       line-height: 1.3;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .container {
@@ -128,9 +138,9 @@
     }
 
     .kicker {
-      font-family: "Inter", sans-serif;
+      font-family: "Inter", "Anek Bangla", sans-serif;
       text-transform: uppercase;
-      letter-spacing: .16em;
+      letter-spacing: .12em;
       font-size: .72rem;
       font-weight: 700;
       color: var(--mk-blue);
@@ -143,39 +153,43 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
+      display: inline-block;
+      line-height: 1.4;
+      padding-top: 0.25em;
+      margin-top: -0.25em;
     }
 
     /* signature gradient hairline divider */
-    .  { display: flex; align-items: center; }
-    .  > i {
+    .divider { display: flex; align-items: center; }
+    .divider > i {
       height: 1px;
       flex: 1;
       background: linear-gradient(90deg, transparent, rgba(15, 23, 42, .25));
     }
-    .  > i:last-child { transform: scaleX(-1); }
-    . ::before {
+    .divider > i:last-child { transform: scaleX(-1); }
+    .divider::before {
       content: "";
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--mk-grad);
+      
       margin: 0 .6rem;
       flex: none;
     }
 
-    /* ---- Buttons (clean, modern) ---- */
+    /* ---- Buttons ---- */
     .btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: .55rem;
+      gap: .5rem;
       border-radius: 999px;
-      padding: .85rem 1.6rem;
+      padding: .82rem 1.45rem;
       font-family: "Anek Bangla", "Inter", sans-serif;
       font-weight: 600;
-      font-size: .98rem;
-      line-height: 1;
+      font-size: .95rem;
+      line-height: 1.2;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
@@ -213,7 +227,7 @@
     }
     .btn-ghost:hover { border-color: rgba(53, 87, 255, .5); color: var(--mk-blue-700); box-shadow: 0 14px 28px -18px rgba(53, 87, 255, .5); }
 
-    .btn-sm { padding: .62rem 1.15rem; font-size: .9rem; gap: .45rem; }
+    .btn-sm { padding: .6rem 1.1rem; font-size: .88rem; gap: .4rem; }
 
     a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       outline: 2px solid var(--mk-blue);
@@ -228,33 +242,53 @@
       z-index: 50;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(255, 255, 255, .84);
+      background: rgba(255, 255, 255, .92);
       border-bottom: 1px solid var(--mk-line);
     }
     .site-header .container {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding-block: .75rem;
+      gap: .6rem;
+      padding-block: .65rem;
     }
-    .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--mk-ink); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      text-decoration: none;
+      color: var(--mk-ink);
+      min-width: 0;
+    }
     .brand .mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background-image: var(--mk-grad-diag);
       display: grid;
       place-items: center;
       font-family: "Tiro Bangla", serif;
       font-weight: 700;
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       flex: none;
       box-shadow: 0 10px 20px -10px rgba(53, 87, 255, .7);
     }
-    .brand .name { font-size: 1.12rem; line-height: 1.15; }
-    .brand .name small { display: block; color: var(--mk-muted); font-weight: 400; font-size: .72rem; font-family: "Anek Bangla", sans-serif; letter-spacing: .02em; }
+    .brand .name {
+      font-size: clamp(.95rem, 3.8vw, 1.12rem);
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .brand .name small {
+      display: block;
+      color: var(--mk-muted);
+      font-weight: 400;
+      font-size: .7rem;
+      font-family: "Anek Bangla", sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .nav { display: none; align-items: center; gap: 1.5rem; font-weight: 500; }
     .nav a { color: var(--mk-muted); text-decoration: none; transition: color .2s ease; }
@@ -265,13 +299,14 @@
       flex-direction: column;
       justify-content: center;
       gap: 5px;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 10px;
       border: 1px solid var(--mk-line-strong);
       background: var(--mk-surface);
       cursor: pointer;
-      padding: 0 11px;
+      padding: 0 10px;
       box-shadow: var(--mk-shadow-sm);
     }
     .nav-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--mk-ink); transition: transform .25s ease, opacity .25s ease; }
@@ -281,10 +316,8 @@
 
     .header-cta { display: none; }
 
-    /* mobile menu panel */
     .mobile-menu {
       display: grid;
-      gap: .3rem;
       overflow: hidden;
       max-height: 0;
       transition: max-height .3s ease;
@@ -303,9 +336,15 @@
     .mobile-menu a:hover { background: rgba(53, 87, 255, .06); }
 
     @media (min-width: 900px) {
-      .nav { display: flex; }
+      .site-header .container {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+      .brand { justify-self: start; }
+      .nav { display: flex; justify-self: center; }
+      .header-cta { display: inline-flex; justify-self: end; }
       .nav-toggle { display: none; }
-      .header-cta { display: inline-flex; }
       .mobile-menu { display: none !important; }
     }
 
@@ -314,7 +353,7 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+      padding: clamp(2rem, 6vw, 5.5rem) 0 clamp(2rem, 5vw, 4rem);
       background:
         radial-gradient(58% 55% at 90% 6%, rgba(53, 87, 255, .12), transparent 70%),
         radial-gradient(46% 42% at 2% 0%, rgba(255, 43, 55, .09), transparent 70%),
@@ -323,6 +362,7 @@
 
     .hero-grid {
       display: grid;
+      grid-template-columns: 1fr;
       gap: clamp(1.5rem, 4vw, 3rem);
       align-items: center;
     }
@@ -330,82 +370,116 @@
       .hero-grid { grid-template-columns: 1.02fr .98fr; }
     }
 
+    .hero-text { min-width: 0; }
+
     .hero-title {
-      font-size: clamp(2.15rem, 6vw, 4rem);
-      line-height: 1.04;
+      font-size: clamp(2rem, 8.5vw, 4rem);
+      line-height: 1.25;
       letter-spacing: -.02em;
-      margin: 1rem 0 0;
-      max-width: 14ch;
+      margin: .75rem 0 0;
       color: var(--mk-ink);
     }
-    .hero-title .l1 { display: block; }
-    .hero-title .l2 { display: block; }
+    .hero-title .l1, .hero-title .l2 { display: block; }
 
     .hero-wordmark {
       display: inline-flex;
       align-items: center;
-      gap: .7rem;
-      margin: 1.1rem 0 0;
+      gap: .6rem;
+      margin: .9rem 0 0;
       font-family: "Inter", sans-serif;
       text-transform: uppercase;
-      letter-spacing: .26em;
-      font-size: clamp(.64rem, 1.4vw, .78rem);
+      letter-spacing: .18em;
+      font-size: clamp(.62rem, 2.2vw, .78rem);
       font-weight: 700;
       color: var(--mk-faint);
     }
     .hero-wordmark::before {
       content: "";
-      width: 28px;
+      width: 24px;
       height: 2px;
       border-radius: 2px;
       background: var(--mk-grad);
+      flex: none;
     }
 
     .hero .lede {
-      font-size: clamp(1.02rem, 1.9vw, 1.25rem);
+      font-size: clamp(.98rem, 3.8vw, 1.22rem);
       color: var(--mk-muted);
       max-width: 52ch;
-      margin: 1.1rem 0 0;
+      margin: .9rem 0 0;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.9rem; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 480px) {
+      .cta-row .btn {
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: center;
+      }
+    }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1rem;
-      margin-top: 2.6rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .6rem;
+      margin-top: 1.8rem;
       max-width: 40rem;
     }
+    @media (max-width: 420px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats .stat:last-child {
+        grid-column: span 2;
+      }
+    }
     .stat {
-      border-radius: var(--mk-radius);
+      border-radius: 1rem;
       border: 1px solid var(--mk-line);
       background: var(--mk-surface);
-      padding: 1.1rem 1.2rem;
+      padding: .85rem .9rem;
       box-shadow: var(--mk-shadow-sm);
+      min-width: 0;
     }
-    .stat .num { font-size: 1.7rem; line-height: 1.1; color: var(--mk-ink); }
-    .stat .lbl { color: var(--mk-muted); font-size: .95rem; margin-top: .2rem; }
+    .stat .num { font-size: clamp(1.3rem, 5vw, 1.7rem); line-height: 1.1; color: var(--mk-ink); }
+    .stat .lbl { color: var(--mk-muted); font-size: .85rem; margin-top: .2rem; }
 
     /* ---- Hero service-orbit SVG ---- */
     .hero-visual {
       display: grid;
       place-items: center;
-      padding: clamp(.5rem, 3vw, 1.5rem);
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      padding: .5rem 0;
     }
-    .svc-orbit { width: min(100%, 32rem); height: auto; overflow: visible; }
+    .svc-orbit {
+      width: min(100%, 30rem);
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin-inline: auto;
+    }
+    @media (min-width: 768px) {
+      .svc-orbit { max-width: 32rem; }
+    }
 
     .svc-orbit .ring { fill: none; stroke: rgba(15, 23, 42, .1); stroke-width: 1.2; }
-    .svc-orbit .ring-dash { stroke: rgba(53, 87, 255, .28); stroke-width: 1.4; stroke-dasharray: 2 10; stroke-linecap: round; }
+    .svc-orbit .ring-dash { fill: none; stroke: rgba(53, 87, 255, .28); stroke-width: 1.4; stroke-dasharray: 2 10; stroke-linecap: round; }
     .svc-orbit .spoke { stroke: rgba(53, 87, 255, .2); stroke-width: 1.4; stroke-dasharray: 2 7; stroke-linecap: round; }
 
     .svc-orbit .ni { fill: none; stroke: var(--c, var(--mk-blue)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .svc-orbit .tile { fill: #fff; stroke: var(--mk-line-strong); stroke-width: 1.4; filter: drop-shadow(0 10px 16px rgba(15, 23, 42, .16)); }
+    .svc-orbit .tile { fill: #fff; stroke: var(--mk-line-strong); stroke-width: 1.4; filter: drop-shadow(0 8px 14px rgba(15, 23, 42, .12)); }
     .svc-orbit .node-glow { fill: var(--c, var(--mk-blue)); opacity: .12; }
 
-    .svc-orbit .hub-tile { fill: url(#gBrand); filter: drop-shadow(0 22px 34px rgba(53, 87, 255, .45)); }
+    .svc-orbit .hub-tile { fill: url(#gBrand); filter: drop-shadow(0 18px 28px rgba(53, 87, 255, .4)); }
     .svc-orbit .hub-halo { fill: rgba(53, 87, 255, .1); }
     .svc-orbit .hi { fill: none; stroke: #fff; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-
     .svc-orbit .ripple { fill: none; stroke: var(--mk-blue); stroke-width: 2; }
 
     .orbit { transform-box: view-box; transform-origin: 260px 260px; animation: orbitSpin 46s linear infinite; }
@@ -424,15 +498,15 @@
 
     /* ---- Sections ---- */
     section { padding-block: var(--mk-sheet); }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 2.5rem; }
-    .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: .6rem 0 0; color: var(--mk-ink); }
-    .section-head .  { max-width: 260px; margin: 1.2rem auto 0; }
-    .section-head p { color: var(--mk-muted); margin: 1rem 0 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 2rem; }
+    .section-head h2 { font-size: clamp(1.6rem, 5.5vw, 2.6rem); margin: .5rem 0 0; color: var(--mk-ink); }
+    .section-head .divider { max-width: 260px; margin: 1.1rem auto 0; }
+    .section-head p { color: var(--mk-muted); margin: .8rem 0 0; font-size: .98rem; }
 
     /* ---- Service cards ---- */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
       gap: 1.1rem;
     }
     .card {
@@ -450,10 +524,7 @@
       box-shadow: var(--mk-shadow-lg);
       border-color: rgba(53, 87, 255, .35);
     }
-    .card .media {
-      position: relative;
-      overflow: hidden;
-    }
+    .card .media { position: relative; overflow: hidden; }
     .card img {
       display: block;
       width: 100%;
@@ -461,43 +532,56 @@
       object-fit: cover;
       transition: transform .6s ease;
     }
-    .card:hover img,
-    .card:focus-within img { transform: scale(1.05); }
+    .card:hover img, .card:focus-within img { transform: scale(1.05); }
     .card .overlay {
       position: absolute;
-      left: 1rem;
-      right: 1rem;
-      bottom: 1rem;
-      border-radius: 1rem;
-      padding: .9rem 1rem;
-      background: rgba(14, 23, 38, .84);
+      left: .85rem;
+      right: .85rem;
+      bottom: .85rem;
+      border-radius: .9rem;
+      padding: .85rem .95rem;
+      background: rgba(14, 23, 38, .88);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, .14);
       transform: translateY(1.25rem);
       opacity: 0;
-      transition: transform .5s ease, opacity .5s ease;
+      transition: transform .45s ease, opacity .45s ease;
       text-align: center;
     }
-    .card:hover .overlay,
-    .card:focus-within .overlay { transform: translateY(0); opacity: 1; }
-    .card .overlay h3 { font-size: 1.35rem; margin: 0; }
-    .card .overlay p { margin: .5rem 0 0; color: #cdd5e4; font-size: .95rem; }
+    .card:hover .overlay, .card:focus-within .overlay { transform: translateY(0); opacity: 1; }
+    .card .overlay h3 { font-size: 1.25rem; margin: 0; }
+    .card .overlay p { margin: .4rem 0 0; color: #cdd5e4; font-size: .9rem; line-height: 1.45; }
+
+    /* টাচ ডিভাইসে (মোবাইলে) হোভার ছাড়াই বিবরণ দেখানোর জন্য */
+    @media (hover: none) {
+      .card .overlay {
+        position: static;
+        transform: none;
+        opacity: 1;
+        border-radius: 0;
+        background: #f8fafd;
+        border: 0;
+        border-top: 1px solid var(--mk-line);
+        text-align: left;
+        padding: .8rem 1rem;
+      }
+      .card .overlay h3 { display: none; }
+      .card .overlay p { color: var(--mk-muted); margin: 0; font-size: .92rem; }
+    }
+
     .tag {
       font-family: "Inter", sans-serif;
       font-size: .68rem;
-      letter-spacing: .1em;
+      letter-spacing: .08em;
       text-transform: uppercase;
       color: var(--mk-faint);
+      flex: none;
     }
-    /* accent colors */
     .c-red .overlay h3 { color: #ff8b92; }
     .c-green .overlay h3 { color: #7ee2a3; }
     .c-blue .overlay h3 { color: #b7c4ff; }
-    .card-  { max-width: 140px; margin: .5rem auto; }
-    .card-  > i { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4)); }
 
-    /* always-visible title bar under image (works without hover / no-JS) */
     .card .base {
       display: flex;
       align-items: center;
@@ -537,55 +621,58 @@
       background: linear-gradient(180deg, #ffffff, var(--mk-bg));
       border-block: 1px solid var(--mk-line);
     }
-    .why-intro h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); margin: .6rem 0 1rem; color: var(--mk-ink); }
+    .why-intro h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: .5rem 0 .8rem; color: var(--mk-ink); }
     .why-intro p { color: var(--mk-muted); margin: 0; }
-    .value-list { display: grid; gap: 1rem; }
+    .value-list { display: grid; gap: .9rem; }
     .glowcard {
       border-radius: var(--mk-radius);
       border: 1px solid var(--mk-line);
       background: var(--mk-surface);
       box-shadow: var(--mk-shadow-sm);
-      padding: 1.4rem 1.4rem;
+      padding: 1.2rem;
       display: flex;
-      gap: .9rem;
+      gap: .85rem;
       align-items: flex-start;
       transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
     }
     .glowcard:hover { border-color: rgba(53, 87, 255, .4); transform: translateY(-2px); box-shadow: var(--mk-shadow); }
     .glowcard .ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       background: rgba(53, 87, 255, .1);
+      color: var(--mk-blue);
       border: 1px solid var(--mk-line);
       flex: none;
     }
-    .glowcard strong { display: block; font-size: 1.1rem; color: var(--mk-ink); }
-    .glowcard p { margin: .3rem 0 0; color: var(--mk-muted); font-size: .96rem; }
+    .glowcard strong { display: block; font-size: 1.05rem; color: var(--mk-ink); }
+    .glowcard p { margin: .25rem 0 0; color: var(--mk-muted); font-size: .94rem; }
 
     /* ---- Contact ---- */
     .contact-inner { text-align: center; max-width: 760px; margin-inline: auto; }
-    .contact-inner h2 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); margin: .6rem 0 1rem; color: var(--mk-ink); }
-    .contact-inner .  { max-width: 240px; margin: 0 auto 1.4rem; }
-    .contact-addr { font-size: 1.1rem; color: var(--mk-muted); margin: 0; }
+    .contact-inner h2 { font-size: clamp(1.6rem, 5vw, 2.5rem); margin: .5rem 0 .8rem; color: var(--mk-ink); }
+    .contact-inner .divider { max-width: 240px; margin: 0 auto 1.2rem; }
+    .contact-addr { font-size: 1.05rem; color: var(--mk-muted); margin: 0; }
     .contact-addr a { color: var(--mk-blue-700); font-weight: 600; }
     .hours {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: .5rem;
-      margin-top: 1.6rem;
-      padding: .55rem 1.1rem;
+      margin-top: 1.4rem;
+      padding: .55rem 1rem;
       border-radius: 999px;
       border: 1px solid var(--mk-line);
       background: var(--mk-surface);
       box-shadow: var(--mk-shadow-sm);
       color: var(--mk-muted);
-      font-size: .94rem;
+      font-size: .88rem;
     }
-    .hours .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mk-wa); box-shadow: 0 0 0 4px rgba(37, 211, 102, .18); }
+    .hours .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mk-wa); box-shadow: 0 0 0 4px rgba(37, 211, 102, .18); flex: none; }
 
     /* ---- Footer ---- */
     .site-footer { border-top: 1px solid var(--mk-line); color: var(--mk-muted); background: var(--mk-surface); }
@@ -595,53 +682,56 @@
       gap: .5rem 1.5rem;
       justify-content: space-between;
       align-items: center;
-      padding-block: 1.8rem;
-      font-size: .94rem;
+      padding-block: 1.6rem;
+      font-size: .9rem;
     }
     .site-footer a { color: var(--mk-muted); text-decoration: none; }
     .site-footer a:hover { color: var(--mk-blue-700); }
 
-    @media (max-width: 520px) {
-      .site-footer .container { padding-bottom: 7.5rem; }
+    @media (max-width: 600px) {
+      .site-footer .container {
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 5.5rem;
+      }
     }
 
-    /* ---- Floating quick-contact (conversion always in reach) ---- */
+    /* ---- Floating quick-contact ---- */
     .fab {
       position: fixed;
-      right: clamp(.9rem, 3vw, 1.6rem);
-      bottom: clamp(.9rem, 3vw, 1.6rem);
+      right: .85rem;
+      bottom: .85rem;
       z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: .65rem;
+      gap: .55rem;
       pointer-events: none;
     }
     .fab a {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: .6rem;
-      height: 3.25rem;
-      padding: 0 1.15rem;
+      gap: .55rem;
+      height: 3rem;
+      padding: 0 1.1rem;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
-      font-size: .96rem;
+      font-size: .94rem;
       color: #fff;
-      box-shadow: 0 18px 34px -16px rgba(15, 23, 42, .5);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, .45);
       border: 1px solid rgba(255, 255, 255, .25);
-      transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+      transition: transform .25s ease, box-shadow .25s ease;
       white-space: nowrap;
     }
-    .fab a:hover { transform: translateY(-2px); box-shadow: 0 24px 44px -16px rgba(15, 23, 42, .55); }
-    .fab a .fab-ico { font-size: 1.25rem; line-height: 1; flex: none; }
-    .fab-wa { background: linear-gradient(120deg, #25d366, #12a150); color: #fff; }
-    .fab-call { background-image: var(--mk-grad-diag); color: #fff; }
+    .fab a:hover { transform: translateY(-2px); }
+    .fab a .fab-ico { font-size: 1.2rem; line-height: 1; flex: none; }
+    .fab-wa { background: linear-gradient(120deg, #25d366, #12a150); }
+    .fab-call { background-image: var(--mk-grad-diag); }
 
-    /* icon-first: hide labels on small screens */
-    @media (max-width: 520px) {
-      .fab a { width: 3.25rem; padding: 0; justify-content: center; }
+    @media (max-width: 600px) {
+      .fab a { width: 2.95rem; height: 2.95rem; padding: 0; justify-content: center; }
       .fab a .fab-label { display: none; }
     }
 
@@ -655,7 +745,6 @@
       .card .overlay { transition: none; }
     }
   </style>
-
 </head>
 
 <body>
@@ -668,7 +757,7 @@
         <stop offset="100%" stop-color="#ff2b37" />
       </linearGradient>
 
-      <!-- ই-নামজারি : land record document with seal -->
+      <!-- ই-নামজারি -->
       <symbol id="i-enamjari" viewBox="0 0 24 24">
         <rect x="5.3" y="3.3" width="13.4" height="17.4" rx="2.6" />
         <path d="M8.6 8.2h6.8M8.6 11.4h6.8M8.6 14.6h3.6" />
@@ -676,7 +765,7 @@
         <path d="M14.6 17l.8.8 1.4-1.6" />
       </symbol>
 
-      <!-- ই-পাসপোর্ট : passport book with globe -->
+      <!-- ই-পাসপোর্ট -->
       <symbol id="i-epassport" viewBox="0 0 24 24">
         <rect x="4.8" y="3" width="13" height="18" rx="2.4" />
         <path d="M8.2 3v18" />
@@ -684,7 +773,7 @@
         <path d="M9.9 10.6h6.2M13 7.5c1.35 1.6 1.35 4.6 0 6.2M13 7.5c-1.35 1.6-1.35 4.6 0 6.2" />
       </symbol>
 
-      <!-- জাতীয় পরিচয়পত্র : NID card -->
+      <!-- জাতীয় পরিচয়পত্র -->
       <symbol id="i-nid" viewBox="0 0 24 24">
         <rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.8" />
         <circle cx="8.6" cy="10.9" r="2.1" />
@@ -692,27 +781,27 @@
         <path d="M14.4 10.1h4.2M14.4 12.9h2.9M14.4 15.7h4.2" />
       </symbol>
 
-      <!-- Online GD : clipboard with pen -->
+      <!-- Online GD -->
       <symbol id="i-gd" viewBox="0 0 24 24">
         <rect x="5.6" y="4.4" width="12.8" height="16.2" rx="2.6" />
         <path d="M9.1 4.4V3.7A1.7 1.7 0 0 1 10.8 2h2.4A1.7 1.7 0 0 1 14.9 3.7v.7" />
         <path d="M8.9 10.4h6.2M8.9 13.6h6.2M8.9 16.8h3.6" />
       </symbol>
 
-      <!-- সিলেট শিক্ষা বোর্ড : graduation cap -->
+      <!-- সিলেট শিক্ষা বোর্ড -->
       <symbol id="i-board" viewBox="0 0 24 24">
         <path d="M2.6 9 12 4.4 21.4 9 12 13.6z" />
         <path d="M6.6 11.2v4c0 1.5 2.4 2.7 5.4 2.7s5.4-1.2 5.4-2.7v-4" />
         <path d="M21.4 9v4.4" />
       </symbol>
 
-      <!-- পুলিশ ক্লিয়ারেন্স : shield check -->
+      <!-- পুলিশ ক্লিয়ারেন্স -->
       <symbol id="i-pcc" viewBox="0 0 24 24">
         <path d="M12 3.1 19 5.7v4.7c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V5.7z" />
         <path d="M9 12.1l2.2 2.2 4-4.3" />
       </symbol>
 
-      <!-- ই-টিন : tax receipt with percent -->
+      <!-- ই-টিন -->
       <symbol id="i-etin" viewBox="0 0 24 24">
         <path d="M6.4 3.4h11.2v17.2l-1.9-1.3-1.8 1.3-1.9-1.3-1.8 1.3-1.9-1.3-1.9 1.3z" />
         <circle cx="10" cy="10.3" r="1.5" />
@@ -720,7 +809,7 @@
         <path d="M9 15.4 15 9" />
       </symbol>
 
-      <!-- hub : verified service -->
+      <!-- hub -->
       <symbol id="i-hub" viewBox="0 0 24 24">
         <path d="M12 3.2 19 5.9v4.9c0 4.3-2.9 7.5-7 9.1-4.1-1.6-7-4.8-7-9.1V5.9z" />
         <path d="M8.7 12.2 11 14.5l4.3-4.6" />
@@ -767,7 +856,7 @@
       <a class="brand" href="#top" aria-label="মাষ্টার ফটোস্ট্যাট এন্ড টেলিকম — হোম">
         <span class="mark" aria-hidden="true">মা</span>
         <span class="name display">
-          মাষ্টার ফটোস্ট্যাট<span class="grad-text"> এন্ড টেলিকম</span>
+          মাষ্টার ফটোস্ট্যাট <span class="grad-text"> এন্ড টেলিকম</span>
           <small>অনলাইন সেবা কেন্দ্র · সিলেট</small>
         </span>
       </a>
@@ -804,7 +893,7 @@
             <p class="kicker">সিলেট · সুরমা মার্কেট · অনলাইন সেবা কেন্দ্র</p>
             <h1 class="hero-title display">
               <span class="l1">মাষ্টার ফটোস্ট্যাট</span>
-              <span class="l2 grad-text ">এন্ড টেলিকম</span>
+              <span class="l2 grad-text">এন্ড টেলিকম</span>
             </h1>
             <p class="hero-wordmark">Master Photostat &amp; Telecom</p>
             <p class="lede">
@@ -812,7 +901,7 @@
               এক ছাদের নিচে, নির্ভুল ও দ্রুত।
             </p>
 
-            <div class=" " style="max-width: 320px; margin: 1.8rem 0 0;"></div>
+            <div class="divider" style="max-width: 320px; margin: 1.5rem 0 0;"><i></i><i></i></div>
 
             <div class="cta-row">
               <a class="btn btn-primary" href="#services">
@@ -821,105 +910,100 @@
               </a>
               <a class="btn btn-wa" href="https://wa.me/8801558745242" target="_blank" rel="noopener">
                 <span class="bi" aria-hidden="true"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa" /></svg></span>
-                WhatsApp করুন
+                WhatsApp-এ কথা বলুন
               </a>
             </div>
 
             <div class="stats">
               <div class="stat">
-                <div class="num display">১০+</div>
-                <div class="lbl">বছরের অভিজ্ঞতা</div>
+                <div class="num display">৭+ সেবা</div>
+                <div class="lbl">সরকারি ও অনলাইন</div>
               </div>
               <div class="stat">
-                <div class="num display">৭টি</div>
-                <div class="lbl">মূল অনলাইন সেবা</div>
+                <div class="num display">দ্রুত</div>
+                <div class="lbl">নির্ভুল আবেদন</div>
               </div>
               <div class="stat">
-                <div class="num display">১০০%</div>
-                <div class="lbl">নির্ভুল ফরম পূরণ</div>
+                <div class="num display">সিলেট</div>
+                <div class="lbl">১৫, সুরমা মার্কেট</div>
               </div>
             </div>
           </div>
 
-          <div class="hero-visual">
-            <svg class="svc-orbit" viewBox="0 0 520 520" role="img"
-              aria-label="আমাদের সাতটি সেবার অ্যানিমেটেড চিত্র — ই-নামজারি, ই-পাসপোর্ট, জাতীয় পরিচয়পত্র, Online GD, সিলেট শিক্ষা বোর্ড, পুলিশ ক্লিয়ারেন্স ও ই-টিন রেজিস্ট্রেশন।">
-              <!-- orbit rings -->
-              <circle class="ring" cx="260" cy="260" r="235" />
-              <circle class="ring-dash" cx="260" cy="260" r="185" />
-              <circle class="ring" cx="260" cy="260" r="120" />
-
-              <!-- spokes from hub to each service node -->
-              <g class="spokes">
-                <line class="spoke" x1="260" y1="260" x2="260" y2="75" />
-                <line class="spoke" x1="260" y1="260" x2="404.6" y2="144.7" />
-                <line class="spoke" x1="260" y1="260" x2="440.4" y2="301.2" />
-                <line class="spoke" x1="260" y1="260" x2="340.3" y2="426.7" />
-                <line class="spoke" x1="260" y1="260" x2="179.7" y2="426.7" />
-                <line class="spoke" x1="260" y1="260" x2="79.6" y2="301.2" />
-                <line class="spoke" x1="260" y1="260" x2="115.4" y2="144.7" />
-              </g>
-
-              <!-- orbiting service nodes -->
-              <g class="orbit">
-                <g class="node" transform="translate(260 75)" style="--c:#e3141f">
-                  <g class="flip">
-                    <circle class="node-glow" r="40" />
-                    <rect class="tile" x="-31" y="-31" width="62" height="62" rx="19" />
-                    <use href="#i-enamjari" class="ni" x="-18" y="-18" width="36" height="36" />
-                  </g>
-                </g>
-                <g class="node" transform="translate(404.6 144.7)" style="--c:#3557ff">
-                  <g class="flip">
-                    <circle class="node-glow" r="40" />
-                    <rect class="tile" x="-31" y="-31" width="62" height="62" rx="19" />
-                    <use href="#i-epassport" class="ni" x="-18" y="-18" width="36" height="36" />
-                  </g>
-                </g>
-                <g class="node" transform="translate(440.4 301.2)" style="--c:#3557ff">
-                  <g class="flip">
-                    <circle class="node-glow" r="40" />
-                    <rect class="tile" x="-31" y="-31" width="62" height="62" rx="19" />
-                    <use href="#i-nid" class="ni" x="-18" y="-18" width="36" height="36" />
-                  </g>
-                </g>
-                <g class="node" transform="translate(340.3 426.7)" style="--c:#e3141f">
-                  <g class="flip">
-                    <circle class="node-glow" r="40" />
-                    <rect class="tile" x="-31" y="-31" width="62" height="62" rx="19" />
-                    <use href="#i-gd" class="ni" x="-18" y="-18" width="36" height="36" />
-                  </g>
-                </g>
-                <g class="node" transform="translate(179.7 426.7)" style="--c:#16a34a">
-                  <g class="flip">
-                    <circle class="node-glow" r="40" />
-                    <rect class="tile" x="-31" y="-31" width="62" height="62" rx="19" />
-                    <use href="#i-board" class="ni" x="-18" y="-18" width="36" height="36" />
-                  </g>
-                </g>
-                <g class="node" transform="translate(79.6 301.2)" style="--c:#3557ff">
-                  <g class="flip">
-                    <circle class="node-glow" r="40" />
-                    <rect class="tile" x="-31" y="-31" width="62" height="62" rx="19" />
-                    <use href="#i-pcc" class="ni" x="-18" y="-18" width="36" height="36" />
-                  </g>
-                </g>
-                <g class="node" transform="translate(115.4 144.7)" style="--c:#16a34a">
-                  <g class="flip">
-                    <circle class="node-glow" r="40" />
-                    <rect class="tile" x="-31" y="-31" width="62" height="62" rx="19" />
-                    <use href="#i-etin" class="ni" x="-18" y="-18" width="36" height="36" />
-                  </g>
-                </g>
-              </g>
-
-              <!-- central hub -->
+          <!-- Hero Orbit SVG -->
+          <div class="hero-visual" aria-hidden="true">
+            <svg class="svc-orbit" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle class="ring" cx="260" cy="260" r="210" />
+              <circle class="ring-dash" cx="260" cy="260" r="165" />
+              <circle class="ring" cx="260" cy="260" r="110" />
               <circle class="ripple" cx="260" cy="260" r="60" />
               <circle class="ripple r2" cx="260" cy="260" r="60" />
+
+              <!-- Orbiting service icons -->
+              <g class="orbit">
+                <!-- Node 1 -->
+                <g class="node" transform="translate(260, 50)" style="--c:#16a34a">
+                  <g class="flip">
+                    <circle class="node-glow" r="32" />
+                    <rect class="tile" x="-24" y="-24" width="48" height="48" rx="14" />
+                    <svg x="-13" y="-13" width="26" height="26" class="ni"><use href="#i-enamjari"/></svg>
+                  </g>
+                </g>
+                <!-- Node 2 -->
+                <g class="node" transform="translate(424, 130)" style="--c:#e3141f">
+                  <g class="flip">
+                    <circle class="node-glow" r="32" />
+                    <rect class="tile" x="-24" y="-24" width="48" height="48" rx="14" />
+                    <svg x="-13" y="-13" width="26" height="26" class="ni"><use href="#i-epassport"/></svg>
+                  </g>
+                </g>
+                <!-- Node 3 -->
+                <g class="node" transform="translate(465, 307)" style="--c:#3557ff">
+                  <g class="flip">
+                    <circle class="node-glow" r="32" />
+                    <rect class="tile" x="-24" y="-24" width="48" height="48" rx="14" />
+                    <svg x="-13" y="-13" width="26" height="26" class="ni"><use href="#i-nid"/></svg>
+                  </g>
+                </g>
+                <!-- Node 4 -->
+                <g class="node" transform="translate(351, 449)" style="--c:#e3141f">
+                  <g class="flip">
+                    <circle class="node-glow" r="32" />
+                    <rect class="tile" x="-24" y="-24" width="48" height="48" rx="14" />
+                    <svg x="-13" y="-13" width="26" height="26" class="ni"><use href="#i-gd"/></svg>
+                  </g>
+                </g>
+                <!-- Node 5 -->
+                <g class="node" transform="translate(169, 449)" style="--c:#16a34a">
+                  <g class="flip">
+                    <circle class="node-glow" r="32" />
+                    <rect class="tile" x="-24" y="-24" width="48" height="48" rx="14" />
+                    <svg x="-13" y="-13" width="26" height="26" class="ni"><use href="#i-board"/></svg>
+                  </g>
+                </g>
+                <!-- Node 6 -->
+                <g class="node" transform="translate(55, 307)" style="--c:#3557ff">
+                  <g class="flip">
+                    <circle class="node-glow" r="32" />
+                    <rect class="tile" x="-24" y="-24" width="48" height="48" rx="14" />
+                    <svg x="-13" y="-13" width="26" height="26" class="ni"><use href="#i-pcc"/></svg>
+                  </g>
+                </g>
+                <!-- Node 7 -->
+                <g class="node" transform="translate(96, 130)" style="--c:#16a34a">
+                  <g class="flip">
+                    <circle class="node-glow" r="32" />
+                    <rect class="tile" x="-24" y="-24" width="48" height="48" rx="14" />
+                    <svg x="-13" y="-13" width="26" height="26" class="ni"><use href="#i-etin"/></svg>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Center Hub -->
               <g class="hub-pulse">
-                <circle class="hub-halo" cx="260" cy="260" r="70" />
-                <rect class="hub-tile" x="200" y="200" width="120" height="120" rx="40" />
-                <use href="#i-hub" class="hi" x="222" y="222" width="76" height="76" />
+                <circle class="hub-halo" cx="260" cy="260" r="64" />
+                <rect class="hub-tile" x="214" y="214" width="92" height="92" rx="26" />
+                <svg x="236" y="236" width="48" height="48" class="hi"><use href="#i-hub"/></svg>
               </g>
             </svg>
           </div>
@@ -928,160 +1012,139 @@
     </div>
 
     <!-- ================= SERVICES ================= -->
-    <section id="services" aria-labelledby="services-title">
+    <section id="services">
       <div class="container">
         <div class="section-head">
-          <p class="kicker">আমাদের সেবা সমূহ</p>
-          <h2 class="display" id="services-title">যা যা করতে পারবেন</h2>
-          <div class=" "></div>
-          <p>কার্ডে হোভার বা ট্যাপ করলে বিস্তারিত দেখা যাবে।</p>
+          <p class="kicker">আমাদের সেবাসমূহ</p>
+          <h2 class="display">যা যা করতে পারবেন</h2>
+          <div class="divider"><i></i><i></i></div>
+          <p>যেকোনো অনলাইন আবেদনের আগে প্রয়োজনীয় কাগজপত্র ও ফি সম্পর্কে জানতে সরাসরি কল বা মেসেজ করুন।</p>
         </div>
 
         <div class="grid">
-          <!-- ই-নামজারি -->
-          <article class="card c-red" tabindex="0">
-            
+          <!-- 1 -->
+          <article class="card c-green" tabindex="0">
             <div class="media">
-              <img src="./img/enamjari.png" alt="ই-নামজারি আবেদন" loading="lazy" />
+              <img src="./img/enamjari.png" alt="ই-নামজারি" loading="lazy" />
               <div class="overlay">
-              <span class="tag">জমি ও সম্পত্তি · E-Namjari</span>
-              <h3 class="display">ই-নামজারি</h3>
-              <div class="  card- "><i></i><i></i></div>
-              <p>সকল মৌজার জায়গা-জমির নামজারি আবেদন ফরম নির্ভুলভাবে পূরণ করা হয়।</p>
-            </div>
+                <h3 class="display">ই-নামজারি</h3>
+                <p>জমির খতিয়ান, নামজারি আবেদন, ডিসিআর ফি পরিশোধ ও পর্চা সংক্রান্ত সকল অনলাইন সেবা।</p>
+              </div>
             </div>
             <div class="base">
               <span class="base-id">
-                <span class="card-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-enamjari"/></svg></span>
-                <span class="name display">ই-নামজারি</span>
+                <span class="card-ico"><svg class="ic"><use href="#i-enamjari"/></svg></span>
+                <strong class="name display">ই-নামজারি</strong>
               </span>
               <span class="tag">Land</span>
             </div>
           </article>
 
-          <!-- ই-পাসপোর্ট -->
+          <!-- 2 -->
           <article class="card c-red" tabindex="0">
-            
             <div class="media">
-              <img src="./img/epassport.png" alt="ই-পাসপোর্ট আবেদন" loading="lazy" />
+              <img src="./img/epassport.png" alt="ই-পাসপোর্ট" loading="lazy" />
               <div class="overlay">
-              <span class="tag">ভ্রমণ · E-Passport</span>
-              <h3 class="display">ই-পাসপোর্ট</h3>
-              <div class="  card- "><i></i><i></i></div>
-              <p>৪৮ ও ৬৪ পাতার, ৫ ও ১০ বছরের মেয়াদি নিয়মিত ও জরুরি পাসপোর্টের আবেদন ফরম পূরণ করা হয়।</p>
-            </div>
+                <h3 class="display">ই-পাসপোর্ট</h3>
+                <p>৪৮ ও ৬৪ পাতার, ৫ বছর ও ১০ বছরের জরুরি/সাধারণ ই-পাসপোর্ট আবেদন ও তথ্য সংশোধন।</p>
+              </div>
             </div>
             <div class="base">
               <span class="base-id">
-                <span class="card-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-epassport"/></svg></span>
-                <span class="name display">ই-পাসপোর্ট</span>
+                <span class="card-ico"><svg class="ic"><use href="#i-epassport"/></svg></span>
+                <strong class="name display">ই-পাসপোর্ট</strong>
               </span>
               <span class="tag">Passport</span>
             </div>
           </article>
 
-          <!-- জাতীয় পরিচয় পত্র -->
-          <article class="card c-red" tabindex="0">
-            
+          <!-- 3 -->
+          <article class="card c-green" tabindex="0">
             <div class="media">
-              <img src="./img/Nid.png" alt="জাতীয় পরিচয় পত্র (NID)" loading="lazy" />
+              <img src="./img/nid.png" alt="জাতীয় পরিচয়পত্র" loading="lazy" />
               <div class="overlay">
-              <span class="tag">পরিচয় · National ID</span>
-              <h3 class="display">জাতীয় পরিচয় পত্র</h3>
-              <div class="  card- "><i></i><i></i></div>
-              <p>নতুন এনআইডির আবেদন এবং বিদ্যমান তথ্যের ভুল সংশোধনের আবেদন করা হয়।</p>
-            </div>
+                <h3 class="display">জাতীয় পরিচয়পত্র</h3>
+                <p>নতুন ভোটার নিবন্ধন, NID সংশোধন, হারিয়ে যাওয়া কার্ড উত্তোলন ও তথ্য যাচাই।</p>
+              </div>
             </div>
             <div class="base">
               <span class="base-id">
-                <span class="card-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-nid"/></svg></span>
-                <span class="name display">জাতীয় পরিচয় পত্র</span>
+                <span class="card-ico"><svg class="ic"><use href="#i-nid"/></svg></span>
+                <strong class="name display">জাতীয় পরিচয়পত্র</strong>
               </span>
               <span class="tag">NID</span>
             </div>
           </article>
 
-          <!-- Online GD -->
+          <!-- 4 -->
           <article class="card c-red" tabindex="0">
-            
             <div class="media">
-              <img src="./img/OnlineGD.png" alt="অনলাইন জিডি" loading="lazy" />
+              <img src="./img/onlinegd.png" alt="Online GD" loading="lazy" />
               <div class="overlay">
-              <span class="tag">সাধারণ ডায়েরি · Online GD</span>
-              <h3 class="display">Online GD</h3>
-              <div class="  card- "><i></i><i></i></div>
-              <p>অনলাইনে জিডি করা যায় — জরুরি ও গুরুত্বপূর্ণ বিষয়ে সহজেই আবেদন করা হয়।</p>
-            </div>
+                <h3 class="display">Online GD</h3>
+                <p>অনলাইনে জিডি (সাধারণ ডায়েরি), হারানো কাগজপত্র বা মোবাইল নিখোঁজের সরকারি আবেদন।</p>
+              </div>
             </div>
             <div class="base">
               <span class="base-id">
-                <span class="card-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gd"/></svg></span>
-                <span class="name display">Online GD</span>
+                <span class="card-ico"><svg class="ic"><use href="#i-gd"/></svg></span>
+                <strong class="name display">Online GD</strong>
               </span>
-              <span class="tag">GD</span>
+              <span class="tag">Police</span>
             </div>
           </article>
 
-          <!-- সিলেট শিক্ষা বোর্ড -->
+          <!-- 5 -->
           <article class="card c-green" tabindex="0">
-            
             <div class="media">
               <img src="./img/Sylhetboard.png" alt="সিলেট শিক্ষা বোর্ড" loading="lazy" />
               <div class="overlay">
-              <span class="tag">শিক্ষা · Education Board</span>
-              <h3 class="display">সিলেট শিক্ষা বোর্ড</h3>
-              <div class="  card- "><i></i><i></i></div>
-              <p>JSC/SSC/HSC — নাম, পিতা ও মায়ের নাম সংশোধন এবং ফ্রেশ কপি উত্তোলনের অনলাইন আবেদন।</p>
-            </div>
+                <h3 class="display">সিলেট শিক্ষা বোর্ড</h3>
+                <p>নাম, পিতা-মাতার নাম বা জন্মতারিখ সংশোধন, মূল সনদ ও মার্কশিট উত্তোলনের আবেদন।</p>
+              </div>
             </div>
             <div class="base">
               <span class="base-id">
-                <span class="card-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg></span>
-                <span class="name display">সিলেট শিক্ষা বোর্ড</span>
+                <span class="card-ico"><svg class="ic"><use href="#i-board"/></svg></span>
+                <strong class="name display">সিলেট শিক্ষা বোর্ড</strong>
               </span>
-              <span class="tag">Board</span>
+              <span class="tag">Education</span>
             </div>
           </article>
 
-          <!-- পুলিশ ক্লিয়ারেন্স -->
+          <!-- 6 -->
           <article class="card c-red" tabindex="0">
-            
             <div class="media">
-              <img src="./img/PCC.png" alt="পুলিশ ক্লিয়ারেন্স" loading="lazy" />
+              <img src="./img/pcc.png" alt="পুলিশ ক্লিয়ারেন্স" loading="lazy" />
               <div class="overlay">
-              <span class="tag">ভেরিফিকেশন · Police Clearance</span>
-              <h3 class="display">পুলিশ ক্লিয়ারেন্স</h3>
-              <div class="  card- "><i></i><i></i></div>
-              <p>দেশের বাইরে যাওয়ার জন্য পুলিশ ক্লিয়ারেন্স বা ভেরিফিকেশনের আবেদন করা যায়।</p>
-            </div>
+                <h3 class="display">পুলিশ ক্লিয়ারেন্স</h3>
+                <p>বিদেশ গমনের জন্য পুলিশ ক্লিয়ারেন্স সার্টিফিকেট আবেদন ও চালান পরিশোধ।</p>
+              </div>
             </div>
             <div class="base">
               <span class="base-id">
-                <span class="card-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pcc"/></svg></span>
-                <span class="name display">পুলিশ ক্লিয়ারেন্স</span>
+                <span class="card-ico"><svg class="ic"><use href="#i-pcc"/></svg></span>
+                <strong class="name display">পুলিশ ক্লিয়ারেন্স</strong>
               </span>
-              <span class="tag">PCC</span>
+              <span class="tag">Clearance</span>
             </div>
           </article>
 
-          <!-- ই-টিন রেজিস্ট্রেশন -->
+          <!-- 7 -->
           <article class="card c-green" tabindex="0">
-            
             <div class="media">
               <img src="./img/etin.png" alt="ই-টিন রেজিস্ট্রেশন" loading="lazy" />
               <div class="overlay">
-              <span class="tag">আয়কর · eTIN</span>
-              <h3 class="display">ই-টিন রেজিস্ট্রেশন</h3>
-              <div class="  card- "><i></i><i></i></div>
-              <p>ই-টিন বা আয়কর সার্টিফিকেটের জন্য রেজিস্ট্রেশন — করদাতাদের জন্য জরুরি।</p>
-            </div>
+                <h3 class="display">ই-টিন রেজিস্ট্রেশন</h3>
+                <p>নতুন ই-টিন (e-TIN) সার্টিফিকেট তৈরি, তথ্য হালনাগাদ ও ডাউনলোড সেবা।</p>
+              </div>
             </div>
             <div class="base">
               <span class="base-id">
-                <span class="card-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-etin"/></svg></span>
-                <span class="name display">ই-টিন রেজিস্ট্রেশন</span>
+                <span class="card-ico"><svg class="ic"><use href="#i-etin"/></svg></span>
+                <strong class="name display">ই-টিন রেজিস্ট্রেশন</strong>
               </span>
-              <span class="tag">eTIN</span>
+              <span class="tag">Tax</span>
             </div>
           </article>
         </div>
@@ -1089,42 +1152,43 @@
     </section>
 
     <!-- ================= WHY US ================= -->
-    <section id="why" class="why-bg" aria-labelledby="why-title">
+    <section id="why" class="why-bg">
       <div class="container">
         <div class="why-wrap">
           <div class="why-intro">
             <p class="kicker">কেন আমরা</p>
-            <h2 class="display" id="why-title">এক জায়গাতেই সব সমাধান</h2>
+            <h2 class="display">এক ছাদের নিচে সব সেবা</h2>
             <p>
-              প্রতিটি আবেদন যাচাই করে জমা দেওয়া হয়, যাতে ভুলের কারণে বাতিল না হয়। সেবার খরচ আগেই জানিয়ে দেওয়া হয় —
-              আপনার সময় ও হয়রানি দুটোই বাঁচে।
+              সরকারি ও অনলাইন ফরম পূরণে সামান্য ভুলেও বড় ভোগান্তি হতে পারে। আমরা প্রতিটি কাগজ যাচাই করে নির্ভুলভাবে আবেদন সম্পন্ন করি।
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="#contact">যোগাযোগ করুন</a>
-              <a class="btn btn-ghost" href="#services">সেবা দেখুন</a>
+              <a class="btn btn-primary" href="#contact">দোকানে আসুন</a>
+              <a class="btn btn-ghost" href="tel:01558745242">কল করুন</a>
             </div>
           </div>
 
           <div class="value-list">
             <div class="glowcard">
-              <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span>
+              <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-check"/></svg></div>
               <div>
-                <strong class="display">নির্ভুল ফরম পূরণ</strong>
-                <p>প্রতিটি তথ্য দুইবার যাচাই করে জমা দেওয়া হয় — ভুলের ভয় নেই।</p>
+                <strong>নির্ভুল আবেদন</strong>
+                <p>ফরম সাবমিট করার আগে প্রতিটি তথ্য গ্রাহককে দেখিয়ে নিশ্চিত করা হয়।</p>
               </div>
             </div>
+
             <div class="glowcard">
-              <span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bolt"/></svg></span>
+              <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-bolt"/></svg></div>
               <div>
-                <strong class="display">দ্রুত সেবা</strong>
-                <p>অধিকাংশ আবেদন একই দিনে সম্পন্ন — দীর্ঘ অপেক্ষা নয়।</p>
+                <strong>দ্রুত ডেলিভারি</strong>
+                <p>আবেদন, প্রিন্ট, স্ক্যান ও পেমেন্ট একই সাথে সম্পন্ন করা হয়।</p>
               </div>
             </div>
+
             <div class="glowcard">
-              <span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3557ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-taka"/></svg></span>
+              <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-taka"/></svg></div>
               <div>
-                <strong class="display">স্বচ্ছ মূল্য</strong>
-                <p>সেবার খরচ আগেই জানিয়ে দেওয়া হয়, কোনো লুকানো চার্জ নেই।</p>
+                <strong>স্বচ্ছ সার্ভিস চার্জ</strong>
+                <p>কাজ শুরুর আগেই সরকারি ফি ও সার্ভিস চার্জ জানিয়ে দেওয়া হয়।</p>
               </div>
             </div>
           </div>
@@ -1133,24 +1197,32 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact" aria-labelledby="contact-title">
+    <section id="contact">
       <div class="container">
         <div class="contact-inner">
           <p class="kicker">যোগাযোগ</p>
-          <h2 class="display" id="contact-title">আজই আসুন বা কল করুন</h2>
-          <div class=" "></div>
+          <h2 class="display">আজই আসুন বা কল করুন</h2>
+          <div class="divider"><i></i><i></i></div>
           <p class="contact-addr">
-            ১৫, সুরমা মার্কেট, সিলেট। মোবাইলঃ <a href="tel:01558745242">০১৫৫ ৮৭৪৫২৪২</a>
+            ১৫, সুরমা মার্কেট, বন্দরবাজার, সিলেট · মোবাইল:
+            <a href="tel:01558745242">০১৫৫ ৮৭৪৫২৪২</a>
           </p>
 
           <div class="cta-row" style="justify-content: center;">
-            <a class="btn btn-wa" href="tel:01558745242"><span class="bi" aria-hidden="true"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="#i-phone"/></svg></span> কল করুন</a>
-            <a class="btn btn-primary" href="https://wa.me/8801558745242" target="_blank" rel="noopener">
-              <span class="bi" aria-hidden="true"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></span> WhatsApp করুন
+            <a class="btn btn-wa" href="https://wa.me/8801558745242" target="_blank" rel="noopener">
+              <span class="bi" aria-hidden="true"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa" /></svg></span>
+              WhatsApp করুন
+            </a>
+            <a class="btn btn-primary" href="tel:01558745242">
+              <span class="bi" aria-hidden="true"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="#i-phone" /></svg></span>
+              ০১৫৫ ৮৭৪৫২৪২
             </a>
           </div>
 
-          <p class="hours"><span class="dot" aria-hidden="true"></span> সেবার সময়: শনি–বৃহস্পতি, সকাল ৯টা – রাত ৯টা</p>
+          <div class="hours">
+            <span class="dot" aria-hidden="true"></span>
+            শনি – বৃহস্পতি: সকাল ৯:০০ – রাত ৯:০০
+          </div>
         </div>
       </div>
     </section>
@@ -1159,52 +1231,39 @@
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
-      <span>© <span id="year"></span> মাষ্টার ফটোস্ট্যাট এন্ড টেলিকম। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>© ২০২৬ মাষ্টার ফটোস্ট্যাট এন্ড টেলিকম · সিলেট</span>
       <span>১৫, সুরমা মার্কেট, সিলেট · <a href="tel:01558745242">০১৫৫ ৮৭৪৫২৪২</a></span>
     </div>
   </footer>
 
-  <!-- ================= FLOATING QUICK-CONTACT ================= -->
-  <div class="fab" role="group" aria-label="দ্রুত যোগাযোগ">
-    <a class="fab-call" href="tel:01558745242">
-      <span class="fab-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="#i-phone"/></svg></span>
+  <!-- ================= FLOATING FAB ================= -->
+  <div class="fab" aria-label="দ্রুত যোগাযোগ">
+    <a class="fab-call" href="tel:01558745242" aria-label="কল করুন">
+      <span class="fab-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="#i-phone"/></svg></span>
       <span class="fab-label">কল করুন</span>
     </a>
-    <a class="fab-wa" href="https://wa.me/8801558745242" target="_blank" rel="noopener">
-      <span class="fab-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></span>
+    <a class="fab-wa" href="https://wa.me/8801558745242" target="_blank" rel="noopener" aria-label="WhatsApp করুন">
+      <span class="fab-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></span>
       <span class="fab-label">WhatsApp</span>
     </a>
   </div>
 
   <script>
-    // Footer year
-    var yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
 
-    // Responsive mobile nav (progressive enhancement)
-    (function () {
-      var toggle = document.getElementById('navToggle');
-      var menu = document.getElementById('mobileMenu');
-      if (!toggle || !menu) return;
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isOpen);
+      mobileMenu.classList.toggle('open');
+    });
 
-      function setOpen(open) {
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.setAttribute('aria-label', open ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন');
-        menu.classList.toggle('open', open);
-      }
-
-      toggle.addEventListener('click', function () {
-        setOpen(menu.classList.contains('open') === false);
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
       });
-
-      menu.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () { setOpen(false); });
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
-      });
-    })();
+    });
   </script>
 </body>
 
