@@ -1,4 +1,4 @@
-# মাষ্টার ফটোস্ট্যাট এন্ড টেলিকম (Master Photostat & Telecom)
+# মাষ্টার ফটোস্ট্যাট এন্ড কম্পিউটার (Master Photostat & Telecom)
 
 **Live site:** https://info-master-beta.vercel.app/
 
@@ -8,7 +8,7 @@ A fast, single-page, Bangla-first landing site for an online service center base
 
 ## 🚀 Overview
 
-The site is a marketing landing page for **মাষ্টার ফটোস্ট্যাট এন্ড টেলিকম**, located at ১৫, সুরমা মার্কেট, সিলেট. It showcases the services offered, explains why customers should choose the shop, and provides one-tap contact via phone and WhatsApp.
+The site is a marketing landing page for **মাষ্টার ফটোস্ট্যাট এন্ড কম্পিউটার**, located at ১৫, সুরমা মার্কেট, সিলেট. It showcases the services offered, explains why customers should choose the shop, and provides one-tap contact via phone and WhatsApp.
 
 Services featured:
 
