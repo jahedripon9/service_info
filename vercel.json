@@ -2,14 +2,25 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "info-master-beta\\.vercel\\.app"
         }
       ],
-      "destination": "https://infomaster.vercel.app/:path*",
+      "destination": "https://infomaster.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "info-master-beta\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://infomaster.vercel.app/:path",
       "permanent": true
     }
   ]
